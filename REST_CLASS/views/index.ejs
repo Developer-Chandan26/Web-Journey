@@ -12,11 +12,11 @@
     <h1>Quora Posts</h1>
     <% for(post of posts) { %>
         <div class="posts">
-            <h3 class="user">@<%= post.username %>
-            </h3>
-            <h4 class="content">
-                <%= post.content %>
-            </h4>
+            <h3 class="user">Username: @<%= post.username %></h3>
+            <h4 class="content">Content: <%= post.content %></h4>
+
+            <a href="/posts/<%= post.id %>">See in Detail</a>
+            <hr>
         </div>
     <%}%>
 

@@ -2,8 +2,12 @@ const express = require("express");
 const app = express();
 const port = 8080;
 const path = require("path");
-const { v4: uuidv4 } = require("uuid");
-uuidv4(); // ⇨ 'b18794e8-5d0d-417c-b361-ba38e78411b4'
+
+//CREATE A NEW ID
+const { v4: uuid4 } = require("uuid");
+//uuid4(); // ⇨ 'b18794e8-5d0d-417c-b361-ba38e78411b4'
+//TEST
+console.log(uuid4());
 
 app.use(express.urlencoded({ extended: true }));
 
@@ -14,17 +18,17 @@ app.use(express.static(path.join(__dirname, "public")));
 
 let posts = [
   {
-    id: uuidv4(),
+    id: uuid4(),
     username: "Chandan",
     content: "I love coding!",
   },
   {
-    id: uuidv4(),
+    id: uuid4(),
     username: "Adam",
     content: "I love you!",
   },
   {
-    id: uuidv4(),
+    id: uuid4(),
     username: "work",
     content: "hard work is imp!",
   },
@@ -38,6 +42,7 @@ app.get("/posts/new", (req, res) => {
   res.render("new.ejs");
 });
 
+//POST ROUTE
 app.post("/posts", (req, res) => {
   let { username, content } = req.body;
   let id = uuid4();
@@ -50,6 +55,13 @@ app.get("/posts/:id", (req, res) => {
   let post = posts.find((p) => id === p.id);
   console.log(post);
   res.render("show.ejs", { post });
+});
+
+//PATCH ROUTE
+app.patch("/posts/id", (req, res) => {
+  let ( id ) = req.params;
+  console.log(id);
+  res.send("patch request working");
 });
 
 app.listen(port, () => {
